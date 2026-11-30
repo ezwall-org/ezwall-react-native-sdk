@@ -1,0 +1,46 @@
+buildscript {
+    ext.getExtOrDefault = { name, defaultValue ->
+        return rootProject.ext.has(name) ? rootProject.ext.get(name) : defaultValue
+    }
+    repositories {
+        google()
+        mavenCentral()
+    }
+    dependencies {
+        classpath "com.android.tools.build:gradle:8.7.3"
+        classpath "org.jetbrains.kotlin:kotlin-gradle-plugin:${getExtOrDefault('kotlinVersion', '2.0.20')}"
+    }
+}
+
+apply plugin: "com.android.library"
+apply plugin: "kotlin-android"
+
+android {
+    namespace "gg.ezwall.reactnative"
+    compileSdk getExtOrDefault("compileSdkVersion", 36)
+
+    defaultConfig {
+        minSdk Math.max(getExtOrDefault("minSdkVersion", 24) as int, 24)
+        targetSdk getExtOrDefault("targetSdkVersion", 36)
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+
+    kotlinOptions {
+        jvmTarget = "17"
+    }
+}
+
+repositories {
+    google()
+    mavenCentral()
+    maven { url "https://jitpack.io" }
+}
+
+dependencies {
+    implementation "com.facebook.react:react-android"
+    implementation "com.github.ezwall-org:ezwall-android-sdk:1.0.0"
+}

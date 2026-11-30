@@ -1,0 +1,35 @@
+{
+  "name": "@ezwall-org/react-native-sdk",
+  "version": "1.0.0",
+  "description": "Thin React Native Android module wrapping the Ezwall Android Offerwall SDK (Offers, Surveys, and My account).",
+  "main": "src/index.js",
+  "types": "src/index.d.ts",
+  "files": [
+    "src/",
+    "android/",
+    "react-native.config.js",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/ezwall.test.mjs"
+  },
+  "keywords": [
+    "react-native",
+    "ezwall",
+    "offerwall",
+    "monetization",
+    "android",
+    "rewards",
+    "surveys"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/ezwall-org/ezwall-react-native-sdk.git"
+  },
+  "license": "MIT",
+  "peerDependencies": {
+    "react": ">=18.0.0",
+    "react-native": ">=0.72.0"
+  }
+}
